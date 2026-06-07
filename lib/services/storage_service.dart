@@ -1,0 +1,1 @@
+/*本地存储服务，例如SharedPreferences或文件存储*/
