@@ -28,6 +28,10 @@ class _TypingIndicatorState extends State<TypingIndicator>
 
   @override
   Widget build(BuildContext context) {
+    // 根据主题模式动态调整圆点颜色
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    final baseColor = isDarkMode ? Colors.white : Colors.grey[800]!;
+
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: List.generate(3, (index) {
@@ -36,14 +40,14 @@ class _TypingIndicatorState extends State<TypingIndicator>
           builder: (context, child) {
             final delay = index * 0.25;
             final value = (_controller.value + delay) % 1.0;
-            
+
             double scale;
             if (value < 0.4) {
               scale = 0.5 + value * 1.25;
             } else {
               scale = 1.0 - (value - 0.4) * 1.25;
             }
-            
+
             return Container(
               margin: const EdgeInsets.symmetric(horizontal: 2),
               child: SizedBox(
@@ -51,7 +55,7 @@ class _TypingIndicatorState extends State<TypingIndicator>
                 height: 8 * scale,
                 child: Container(
                   decoration: BoxDecoration(
-                    color: Colors.grey.withValues(alpha: 0.6 + 0.4 * scale),
+                    color: baseColor.withValues(alpha: 0.6 + 0.4 * scale),
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),

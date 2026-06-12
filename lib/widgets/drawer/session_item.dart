@@ -41,7 +41,9 @@ class SessionItem extends StatelessWidget {
         style: const TextStyle(fontSize: 12, color: Colors.grey),
       ),
       selected: isSelected,
-      selectedTileColor: Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
+      selectedTileColor: Theme.of(
+        context,
+      ).colorScheme.primary.withValues(alpha: 0.1),
       onTap: onTap,
       onLongPress: onLongPress,
     );

@@ -1,6 +1,5 @@
 import 'dart:async';
 
-
 class MockStreamService {
   final Duration charDelay;
 
@@ -8,7 +7,7 @@ class MockStreamService {
 
   String _getResponse(String userMessage) {
     final lowerMessage = userMessage.toLowerCase();
-    
+
     if (lowerMessage.contains('你好') || lowerMessage.contains('hello')) {
       return '你好，我是AI助手，很高兴认识你！有什么我可以帮助你的吗？';
     } else if (lowerMessage.contains('flutter')) {
@@ -26,7 +25,7 @@ class MockStreamService {
 
   Stream<String> generateStream(String userMessage) async* {
     final response = _getResponse(userMessage);
-    
+
     for (int i = 0; i < response.length; i++) {
       await Future.delayed(charDelay);
       yield response[i];

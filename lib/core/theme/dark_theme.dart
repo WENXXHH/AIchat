@@ -17,8 +17,6 @@ ThemeData get darkTheme {
       elevation: 0,
       centerTitle: false,
     ),
-    drawerTheme: const DrawerThemeData(
-      backgroundColor: Color(0xFF202123),
-    ),
+    drawerTheme: const DrawerThemeData(backgroundColor: Color(0xFF202123)),
   );
 }
